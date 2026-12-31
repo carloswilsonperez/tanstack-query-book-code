@@ -1,0 +1,21 @@
+{
+  "name": "my-reading-library",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "react-vite",
+    "nextjs-app"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev -w packages/server",
+    "dev:web": "npm run dev -w react-vite",
+    "dev:next": "npm run dev -w nextjs-app",
+    "typecheck": "npm run typecheck -w packages/shared && npm run typecheck -w react-vite && npm run typecheck -w nextjs-app",
+    "test": "npm run test -w react-vite",
+    "build": "npm run build -w react-vite && npm run build -w nextjs-app"
+  }
+}
